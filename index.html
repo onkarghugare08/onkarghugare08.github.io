@@ -49,19 +49,19 @@
           <li data-log="Push to main triggers the GitHub Actions workflow">
             <span class="stage-name">Commit</span><span class="stage-tool">git push</span>
           </li>
-          <li data-log="Code analysis, secret scan, dependency audit and Dockerfile lint run in parallel">
-            <span class="stage-name">Checks</span><span class="stage-tool">CodeQL, Gitleaks, govulncheck</span>
+          <li data-log="Secret, dependency and code scans, tests and Dockerfile lint must all pass">
+            <span class="stage-name">Checks</span><span class="stage-tool">Gitleaks, govulncheck, gosec</span>
           </li>
-          <li data-log="Frontend and Go API images pushed to Docker Hub, tagged with the short commit SHA">
-            <span class="stage-name">Build and push</span><span class="stage-tool">Docker Buildx</span>
+          <li data-log="Frontend and Go API images are built and tagged with the commit SHA">
+            <span class="stage-name">Build</span><span class="stage-tool">Docker Buildx</span>
           </li>
-          <li data-log="Trivy scans the pushed images before anything is deployed">
+          <li data-log="Trivy scans the images before they are pushed">
             <span class="stage-name">Image scan</span><span class="stage-tool">Trivy</span>
           </li>
-          <li data-log="Workflow writes the new tag into k8s/eks and commits it back to main">
-            <span class="stage-name">Update manifests</span><span class="stage-tool">GitHub Actions</span>
+          <li data-log="Images go to the registry, and the new tag is committed to deploy/envs/dev">
+            <span class="stage-name">Push and tag</span><span class="stage-tool">GitHub Actions</span>
           </li>
-          <li data-log="ArgoCD detects the change and syncs the cluster">
+          <li data-log="ArgoCD detects the commit and syncs dev. Staging and prod are promoted by hand">
             <span class="stage-name">Sync</span><span class="stage-tool">ArgoCD</span>
           </li>
           <li data-log="Live on AWS EKS behind Envoy Gateway and a Network Load Balancer">
@@ -78,15 +78,16 @@
       <article class="feature">
         <div class="feature-head">
           <h3><a href="https://github.com/onkarghugare08/devboard-starter">DevBoard on EKS</a></h3>
-          <p>A React, Go and Postgres app that I took from Docker Compose to Kind, then to AWS EKS managed with GitOps. The pipeline above is this project.</p>
+          <p>A React, Go and Postgres task tracker with a self-hosted AI assistant. I took it from Docker Compose to a GitOps platform on AWS EKS. The pipeline above is this project.</p>
           <a class="repo" href="https://github.com/onkarghugare08/devboard-starter">View the repository</a>
         </div>
         <dl class="facts">
-          <div><dt>Deploy</dt><dd>ArgoCD watches <code>k8s/eks/</code> and keeps the cluster in sync, with self-heal on manual edits.</dd></div>
+          <div><dt>Terraform</dt><dd>Builds the VPC, EKS cluster, ECR and RDS. GitHub Actions signs in through OIDC, so no AWS keys are stored.</dd></div>
+          <div><dt>Deploy</dt><dd>ArgoCD deploys a Helm chart to dev, staging and prod from Git. Prod needs manual approval.</dd></div>
           <div><dt>Traffic</dt><dd>Gateway API with Envoy Gateway, exposed through an AWS Network Load Balancer.</dd></div>
-          <div><dt>Storage</dt><dd>Postgres on dynamically provisioned EBS volumes through the EBS CSI driver.</dd></div>
-          <div><dt>Security</dt><dd>Images only ship after code analysis, secret and dependency scans, Dockerfile lint and a Trivy image scan pass.</dd></div>
-          <div><dt>Packaging</dt><dd>Helm chart alongside plain manifests for Kind and EKS.</dd></div>
+          <div><dt>Database</dt><dd>RDS PostgreSQL in prod, and Postgres on EBS volumes in dev and staging.</dd></div>
+          <div><dt>Security</dt><dd>Eight pipeline stages must pass. Image scans went from 5 critical and 85 high CVEs to zero.</dd></div>
+          <div><dt>Monitoring</dt><dd>Prometheus, Grafana and Loki, with a self-hosted AI model that explains alerts in plain English.</dd></div>
         </dl>
       </article>
 
@@ -136,13 +137,14 @@
         <thead><tr><th scope="col">Area</th><th scope="col">Tools and where to see them</th></tr></thead>
         <tbody>
           <tr><th scope="row">Cloud</th><td><a href="https://github.com/onkarghugare08/devboard-starter">AWS EKS, NLB, EBS</a>, <a href="https://github.com/onkarghugare08/save-poor-aws-serverless">Lambda, RDS, CloudFront</a>, <a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">VPC, EC2, S3, DynamoDB</a></td></tr>
-          <tr><th scope="row">Infrastructure as code</th><td><a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">Terraform</a>, <a href="https://github.com/onkarghugare08/terraform-module">Terraform modules</a></td></tr>
+          <tr><th scope="row">Infrastructure as code</th><td><a href="https://github.com/onkarghugare08/devboard-starter">Terraform for EKS</a>, <a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">Terraform workspaces</a>, <a href="https://github.com/onkarghugare08/terraform-module">Terraform modules</a></td></tr>
           <tr><th scope="row">Containers</th><td><a href="https://github.com/onkarghugare08/flask-mysql-docker">Docker, multi-stage builds</a>, <a href="https://github.com/onkarghugare08/threetier">Docker Compose</a></td></tr>
           <tr><th scope="row">Kubernetes</th><td><a href="https://github.com/onkarghugare08/trendify-ecommerce">Kind, HPA, RBAC, Ingress</a>, <a href="https://github.com/onkarghugare08/devboard-starter">Helm, Gateway API</a></td></tr>
           <tr><th scope="row">CI/CD and GitOps</th><td><a href="https://github.com/onkarghugare08/devboard-starter">GitHub Actions, ArgoCD</a>, <a href="https://github.com/onkarghugare08/Django-notes-app">Jenkins</a>, <a href="https://github.com/onkarghugare08/jenkins-shared-libraries">Jenkins shared libraries</a></td></tr>
-          <tr><th scope="row">Security</th><td><a href="https://github.com/onkarghugare08/devboard-starter">Trivy, Gitleaks, CodeQL</a>, <a href="https://github.com/onkarghugare08/My_devboard">SonarQube, OWASP ZAP</a></td></tr>
+          <tr><th scope="row">Security</th><td><a href="https://github.com/onkarghugare08/devboard-starter">Trivy, Gitleaks, gosec</a>, <a href="https://github.com/onkarghugare08/My_devboard">SonarQube, OWASP ZAP</a></td></tr>
+          <tr><th scope="row">Monitoring</th><td><a href="https://github.com/onkarghugare08/devboard-starter">Prometheus, Grafana, Loki</a>, <a href="https://github.com/onkarghugare08/save-poor-aws-serverless">CloudWatch</a></td></tr>
           <tr><th scope="row">Linux and scripting</th><td><a href="https://github.com/onkarghugare08/Shell_scripting">Bash: backups, log rotation, health checks</a></td></tr>
-          <tr><th scope="row">Learning now</th><td>Ansible, Prometheus and Grafana</td></tr>
+          <tr><th scope="row">Learning now</th><td>Ansible</td></tr>
         </tbody>
       </table>
     </section>
