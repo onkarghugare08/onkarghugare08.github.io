@@ -90,6 +90,20 @@
         </dl>
       </article>
 
+      <article class="feature">
+        <div class="feature-head">
+          <h3><a href="https://github.com/onkarghugare08/save-poor-aws-serverless">Save Poor on serverless AWS</a></h3>
+          <p>A food and clothes donation app for a small NGO. I built it in college with Java and MySQL, then modernised it and ran it on AWS in December 2026. The AWS site is switched off to save cost.</p>
+          <a class="repo" href="https://github.com/onkarghugare08/save-poor-aws-serverless">View the repository</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Runtime</dt><dd>The Java backend runs as a container image on Lambda, behind CloudFront, with static files in S3.</dd></div>
+          <div><dt>Database</dt><dd>Moved from MySQL to a private RDS PostgreSQL database, with Flyway migrations.</dd></div>
+          <div><dt>Deploy</dt><dd>GitHub Actions tests and scans each change, then deploys with Terraform through OIDC, so no AWS keys are stored.</dd></div>
+          <div><dt>Monitoring</dt><dd>CloudWatch alarms, a budget alert, an outside uptime check and a runbook.</dd></div>
+        </dl>
+      </article>
+
       <ul class="projects">
         <li>
           <h3><a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">Terraform AWS multi-environment</a></h3>
@@ -121,7 +135,7 @@
       <table>
         <thead><tr><th scope="col">Area</th><th scope="col">Tools and where to see them</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Cloud</th><td><a href="https://github.com/onkarghugare08/devboard-starter">AWS EKS, NLB, EBS</a>, <a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">VPC, EC2, S3, DynamoDB</a></td></tr>
+          <tr><th scope="row">Cloud</th><td><a href="https://github.com/onkarghugare08/devboard-starter">AWS EKS, NLB, EBS</a>, <a href="https://github.com/onkarghugare08/save-poor-aws-serverless">Lambda, RDS, CloudFront</a>, <a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">VPC, EC2, S3, DynamoDB</a></td></tr>
           <tr><th scope="row">Infrastructure as code</th><td><a href="https://github.com/onkarghugare08/terraform-aws-multi-env-infrastructure">Terraform</a>, <a href="https://github.com/onkarghugare08/terraform-module">Terraform modules</a></td></tr>
           <tr><th scope="row">Containers</th><td><a href="https://github.com/onkarghugare08/flask-mysql-docker">Docker, multi-stage builds</a>, <a href="https://github.com/onkarghugare08/threetier">Docker Compose</a></td></tr>
           <tr><th scope="row">Kubernetes</th><td><a href="https://github.com/onkarghugare08/trendify-ecommerce">Kind, HPA, RBAC, Ingress</a>, <a href="https://github.com/onkarghugare08/devboard-starter">Helm, Gateway API</a></td></tr>
